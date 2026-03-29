@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reliefly – Santé mentale au travail</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #006C45;
+      --light-green: #b9e4d0;
+      --orange: #F7A946;
+      --light-orange: #fde5c0;
+      --text-light: #555;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e6f6f1, #c9f0df);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo {
+      height: 70px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero-text {
+      flex: 1;
+      padding-right: 2rem;
+    }
+
+    .hero-text h1 {
+      color: var(--green);
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-text p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-image img.logo-app {
+      max-width: 180px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-image img.app-image {
+      max-width: 300px;
+      margin-bottom: 1rem;
+    }
+
+    .store-buttons img {
+      height: 50px;
+      margin: 0 10px;
+    }
+
+    .btn-green {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      transition: background 0.3s;
+    }
+
+    .btn-green:hover {
+      background: #004e32;
+    }
+
+    /* FLIP CARDS */
+    .flip-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      width: 250px;
+      height: 200px;
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 1rem;
+    }
+
+    .flip-card-front {
+      background-color: var(--green);
+      color: #fff;
+    }
+
+    .flip-card-back {
+      background-color: var(--orange);
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+
+    /* FEATURES SECTION */
+    .features {
+      background: var(--light-orange);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .features h2 {
+      color: var(--green);
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* TIMELINE MODERNE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+      max-width: 800px;
+      margin: auto;
+      padding-bottom: 2rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 100%;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--green);
+      transform: translateX(-50%);
+    }
+
+    .timeline-content {
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+      margin-left: 60px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+      margin-right: 60px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #222;
+      color: #ccc;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    footer .footer-column {
+      flex: 1;
+      min-width: 200px;
+      margin-bottom: 1rem;
+    }
+
+    footer .footer-column h4 {
+      color: var(--orange);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    footer .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer .footer-column ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    footer .footer-column ul li a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    footer .footer-column ul li a:hover {
+      color: var(--green);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text {
+        padding: 0;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .flip-section {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .timeline-item::before {
+        left: 8px;
+      }
+
+      .timeline-content {
+        margin: 0 0 0 20px !important;
+        text-align: left;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="logo texte reliefly.png" alt="Reliefly Logo" class="logo">
+    <nav>
+      <a href="#">Accueil</a>
+      <a href="#">Présentation</a>
+      <a href="#">Contact</a>
+      <a href="#">Voir plus</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Parce que notre priorité est votre santé mentale au travail.</h1>
+      <p>Découvrez la solution digitale Reliefly créée uniquement pour vous et pour vous accompagner tout au long de votre vie professionnelle. Téléchargez l'application sur les plateformes App Store et Google Play Store et découvrez votre accompagnement personnalisé pour une meilleure santé mentale au travail prouvée par des psychologues et médecins de la Santé mentale.</p>
+      <a href="#" class="btn-green">Télécharger maintenant</a>
+    </div>
+    <div class="hero-image">
+      <img src="logo app reliefly.png" alt="Logo App Reliefly" class="logo-app">
+      <img src="app-image.png" alt="Aperçu application" class="app-image">
+      <div class="store-buttons">
+        <a href="#"><img src="bouton telechargement app store.png" alt="App Store"></a>
+        <a href="#"><img src="bouton telechargement gp store.png" alt="Google Play"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLIP CARDS -->
+  <section class="flip-section">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">Prévenir le burn out</div>
+        <div class="flip-card-back">Reliefly vous accompagne pour prévenir les risques de burn-out dès les premiers signes.</div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">Gestion du stress</div>
+        <div class="flip-card-back">Apprenez à gérer votre stress avec des outils validés par des experts en santé mentale.</div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">Une meilleure vie au travail</div>
+        <div class="flip-card-back">Améliorez votre qualité de vie au travail jour après jour avec Reliefly.</div>
+      </div>
+    </div>
+  </section>
+  <!-- FEATURES (FRISE MODERNE) -->
+  <section class="features">
+    <h2>Fonctionnalités clés de Reliefly</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">Formulaire d’inscription pour créer un profil utilisateur.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">Calendrier de suivi des émotions, accompagné d’une IA qui analyse les données émotionnelles saisies.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">Programme personnalisé de gestion du stress.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">Page de blogs et d’articles sur la gestion des émotions.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">Espace rédactionnel pour exprimer librement ses émotions à travers l’écriture ou le dessin.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">Module de télé-consultations avec des professionnels de santé.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">Module B2B permettant aux entreprises de suivre le bien-être de leurs salariés.</div>
+      </div>
+    </div>
+    <a href="#" class="btn-green">Les abonnements</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-column">
+      <h4>Aide</h4>
+      <ul>
+        <li><a href="mailto:contact@reliefly.com">contact@reliefly.com</a></li>
+        <li><a href="#">Contactez-nous</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Données RGPD</a></li>
+        <li><a href="#">Conditions générales</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>L’application</h4>
+      <ul>
+        <li><a href="#">Nos abonnements</a></li>
+        <li><a href="#">Partenariats</a></li>
+        <li><a href="#">Test utilisateurs</a></li>
+        <li><a href="#">Avis</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Suivez nous</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">X</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
